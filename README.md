@@ -1,4 +1,4 @@
-# EYEAR Node
+# LG EYEAR Node
 
 Room-level sensing, local perception, and voice I/O for [EYEAR](https://github.com/HY-LG-EYEAR).
 

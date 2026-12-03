@@ -1,11 +1,11 @@
-# EYEAR Node 메시지 형식 v0.2
+# LG EYEAR Node 메시지 형식 v0.2
 
 | 버전 | 날짜 | 바뀐 점 |
 |---|---|---|
 | 0.1 | 2026-11-06 | 첫 합의본 (토픽·방 ID·heartbeat 1초·좌표 기준은 World Model과 합의, 2026-11-19) |
 | **0.2** | **2026-11-19** | **Node가 보내는 모든 메시지에 `boot_id` 추가**, **Node 켜짐/꺼짐 메시지 `.../status` 추가 (LWT)**. 기존 필드는 그대로. 중앙이 보내는 `speak`는 0.1·0.2 둘 다 받음 |
 
-방 장치(Node)가 보내고 받는 메시지 형식입니다. World Model·Orchestrator와 합의해 최종 시연에 쓴 형식(0.2)입니다.
+방 장치(Node)가 보내고 받는 메시지 형식입니다. World Model·Orchestrator와 합의해 시연에 쓴 형식(0.2)입니다.
 형식이 바뀌면 `schema_version`을 올립니다.
 
 - 형식 정의(JSON Schema): `schema/json/*.schema.json`
