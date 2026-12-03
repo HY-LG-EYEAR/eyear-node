@@ -9,7 +9,7 @@
 
 버전 기록
 - 0.1 (2026-11-06) 첫 합의본
-- 0.2 (2026-11-19) 모든 Node 발신 메시지에 boot_id 추가, NodeStatus(…/status) 추가 (이효창 요청).
+- 0.2 (2026-11-19) 모든 Node 발신 메시지에 boot_id 추가, NodeStatus(…/status) 추가 (World Model 요청).
   SpeakCommand(중앙 → Node)는 0.1·0.2 둘 다 받음
 
 원본 영상·음성은 어떤 메시지에도 들어가지 않는다 (R-10).
@@ -89,7 +89,7 @@ class _Envelope(_Model):
 # ---------- 방 상태 ----------
 
 class Position(_Model):
-    """방 기준 좌표, 미터 단위. 원점·축 방향은 팀원2와 합의 예정."""
+    """방 기준 좌표, 미터 단위. 평면도를 위에서 본 2D: 원점 = 방의 왼쪽 아래 모서리, x = 오른쪽, y = 위쪽 (config/radar.yaml)."""
 
     x: float
     y: float

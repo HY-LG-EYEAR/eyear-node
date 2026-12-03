@@ -1,4 +1,4 @@
-"""MQTT 토픽 이름 (팀원2·팀원3과 합의 전 초안)."""
+"""MQTT 토픽 이름 (World Model·Orchestrator와 합의한 형식)."""
 
 PREFIX = "eyear/v0"
 

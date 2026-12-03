@@ -231,7 +231,7 @@
     },
     "Position": {
       "additionalProperties": false,
-      "description": "방 기준 좌표, 미터 단위. 원점·축 방향은 팀원2와 합의 예정.",
+      "description": "방 기준 좌표, 미터 단위. 평면도를 위에서 본 2D: 원점 = 방의 왼쪽 아래 모서리, x = 오른쪽, y = 위쪽 (config/radar.yaml).",
       "properties": {
         "x": {
           "title": "X",

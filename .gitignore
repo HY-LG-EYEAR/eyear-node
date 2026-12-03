@@ -12,5 +12,6 @@ out/
 # 얼굴 임베딩 등 개인 데이터
 data/
 .DS_Store
-# Claude Code 개인 설정 (절대 경로 포함)
-.claude/settings.local.json
+# Claude Code 작업 지시·개인 설정 (각자 로컬에만 둠)
+CLAUDE.md
+.claude/

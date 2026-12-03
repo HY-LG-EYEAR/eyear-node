@@ -1,7 +1,7 @@
 [project]
 name = "eyear-node"
-version = "0.1.0"
-description = "EYEAR Node: 방 단위 센서 장치 소프트웨어"
+version = "0.2.0"
+description = "EYEAR Node: room-level sensing, local perception, and voice I/O"
 requires-python = ">=3.11,<3.12"
 dependencies = [
     "pydantic>=2.7",

@@ -2,11 +2,11 @@
 
 | 버전 | 날짜 | 바뀐 점 |
 |---|---|---|
-| 0.1 | 2026-11-06 | 첫 합의본 (토픽·방 ID·heartbeat 1초·좌표 기준은 이효창 동의, 2026-11-19) |
+| 0.1 | 2026-11-06 | 첫 합의본 (토픽·방 ID·heartbeat 1초·좌표 기준은 World Model과 합의, 2026-11-19) |
 | **0.2** | **2026-11-19** | **Node가 보내는 모든 메시지에 `boot_id` 추가**, **Node 켜짐/꺼짐 메시지 `.../status` 추가 (LWT)**. 기존 필드는 그대로. 중앙이 보내는 `speak`는 0.1·0.2 둘 다 받음 |
 
-방 장치(Node)가 보내고 받는 메시지 형식입니다. **합의 전 초안**이므로 바꾸고 싶은 부분은 편하게 말해 주세요.
-형식이 바뀌면 `schema_version`을 올리고 알려 드립니다.
+방 장치(Node)가 보내고 받는 메시지 형식입니다. World Model·Orchestrator와 합의해 최종 시연에 쓴 형식(0.2)입니다.
+형식이 바뀌면 `schema_version`을 올립니다.
 
 - 형식 정의(JSON Schema): `schema/json/*.schema.json`
 - 예시 메시지: `schema/examples/*.json`
@@ -15,9 +15,9 @@
 ## 1. 한눈에 보기
 
 ```
-Node ──(방 상태, 1초마다 + 바뀌면 즉시)──▶ eyear/v0/{room_id}/state          ──▶ 이효창
-Node ──(질문에 대한 대답 텍스트)──────────▶ eyear/v0/{room_id}/voice/reply    ──▶ 송정빈(중앙)
-Node ──("하이 엘지" 뒤 발화 텍스트)────────▶ eyear/v0/{room_id}/voice/command  ──▶ 송정빈(중앙)
+Node ──(방 상태, 1초마다 + 바뀌면 즉시)──▶ eyear/v0/{room_id}/state          ──▶ World Model
+Node ──(질문에 대한 대답 텍스트)──────────▶ eyear/v0/{room_id}/voice/reply    ──▶ Orchestrator
+Node ──("하이 엘지" 뒤 발화 텍스트)────────▶ eyear/v0/{room_id}/voice/command  ──▶ Orchestrator
 중앙 ──(Node 스피커로 말할 문장)──────────▶ eyear/v0/{room_id}/speak          ──▶ Node
 Node ──(켜짐/꺼짐, 보관 메시지)────────────▶ eyear/v0/{room_id}/status         ──▶ 모두   (0.2)
 ```
@@ -40,7 +40,7 @@ Node ──(켜짐/꺼짐, 보관 메시지)────────────
 - Node가 켜지면 `online: true`, 정상 종료하면 `online: false`를 직접 보냅니다.
 - **갑자기 끊기면**(프로그램 비정상 종료, 노트북·네트워크 끊김) **브로커가 미리 맡아 둔 `online: false`를 대신 보냅니다 (MQTT LWT).**
   프로그램이 죽으면 바로, 네트워크가 끊기면 약 8초 안에 옵니다. 이 경우 `timestamp`는 Node가 연결했을 때 시각이므로, 끊긴 시각은 받은 시각으로 판단해 주세요.
-- 브로커가 들어 있는 노트북 자체가 꺼지면 이 메시지도 못 보내므로, 그때는 지금처럼 "3초 동안 조용하면 UNKNOWN"이 필요합니다.
+- 브로커 자체가 꺼지면 이 메시지도 못 보내므로, 받는 쪽은 "3초 동안 조용하면 UNKNOWN"도 함께 씁니다.
 
 ## 2. 방 상태 메시지 (`.../state`)
 
@@ -48,7 +48,8 @@ Node ──(켜짐/꺼짐, 보관 메시지)────────────
 
 ```json
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
+  "boot_id": "b0000000-0000-4000-8000-000000000001",
   "event_id": "6f1c2a7e-0d3b-4b8e-9a51-2c4d8e9f0a11",
   "node_id": "node_room1",
   "room_id": "room1",
@@ -221,7 +222,7 @@ Node ──(켜짐/꺼짐, 보관 메시지)────────────
 
 ## 4. 가짜 송신기 실행
 
-준비 (macOS 기준, 한 번만):
+로컬 개발용 준비 (macOS 기준, 한 번만). 시연에서는 AWS EC2의 브로커를 씁니다:
 
 ```bash
 brew install mosquitto
@@ -255,7 +256,7 @@ mosquitto_sub -t 'eyear/#' -v
 - 중앙 없이 질문을 흉내 내 보려면:
   `mosquitto_pub -t eyear/v0/room1/speak -f schema/examples/speak_command_question.json`
 
-## 5. 실제 Node 실행 (신반석 노트북, 방1)
+## 5. 실제 Node 실행 (방1)
 
 카메라·마이크·스피커가 있는 노트북에서 실제 센서로 같은 형식의 메시지를 보냅니다.
 
@@ -279,15 +280,15 @@ $PY main.py --mqtt localhost --no-resting  # 휴식 판단(MobileCLIP) 끔 → �
   ```
 - 센서를 끄거나, 센서 결과가 3초 넘게 오지 않으면 그 값은 `UNKNOWN`으로 나갑니다.
 
-## 6. 합의 현황
+## 6. 합의된 인터페이스
 
-| 항목 | 내용 | 상대 | 상태 |
-|---|---|---|---|
-| 토픽 이름 | `eyear/v0/{room_id}/state` 등 (1절) | 이효창, 송정빈 | 이효창 동의 (11-19) |
-| 방 ID | `room1` `room2` `living` `laundry` | 이효창 | 동의 (11-19) |
-| 좌표 원점·축 방향 | 평면도에서 방의 왼쪽 아래 모서리가 원점, x 오른쪽, y 위쪽 (2절 "좌표 기준") | 이효창 | 동의 (11-19) |
-| heartbeat 주기 | 1초 | 이효창 | 동의 (11-19) |
-| `boot_id`, `.../status`(LWT) | 0.2에서 추가 (1절) | 이효창, 송정빈 | 이효창 요청으로 추가 |
-| MQTT 브로커 | 시연 때 **신반석 노트북**에서 실행, 다른 노트북은 같은 와이파이로 접속 (주소는 연동 때 공유) | 전원 | 제안 |
-| 가족 이름 표기 | `MEMBER_A`~`MEMBER_D` (실제 이름으로 바꿀지) | 전원 | 미정 |
-| 음성 메시지 필드·듣기 시간 | 3절, 기본 5초 | 송정빈 | 회신 대기 |
+| 항목 | 내용 |
+|---|---|
+| 토픽 이름 | `eyear/v0/{room_id}/state`, `.../status`, `.../voice/reply`, `.../voice/command`, `.../speak` (1절) |
+| 방 ID | `room1` `room2` `living` `laundry` |
+| 좌표 원점·축 방향 | 평면도에서 방의 왼쪽 아래 모서리가 원점, x 오른쪽, y 위쪽, 미터 |
+| heartbeat 주기 | 1초 (상태가 바뀌면 즉시) |
+| 재시작·끊김 감지 | `boot_id`, `seq`, `.../status`(보관 메시지 + LWT) |
+| MQTT 브로커 | AWS EC2의 Mosquitto (아이디·비밀번호: 환경 변수 `EYEAR_MQTT_USER`, `EYEAR_MQTT_PASSWORD`) |
+| 가족 표기 | `MEMBER_A`~`MEMBER_D` (예약어 `UNKNOWN`, `GUEST`) |
+| 음성 메시지 | 3절, 듣기 시간 기본 5초 |

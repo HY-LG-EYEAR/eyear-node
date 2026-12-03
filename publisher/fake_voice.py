@@ -1,6 +1,6 @@
 """가짜 음성 Node: 중앙의 SpeakCommand를 받아 화면에 출력하고, 정해 둔 대답을 VoiceReply로 보낸다.
 
-마이크·스피커 없이 중앙 에이전트(송정빈)의 질문 → 대답 흐름을 테스트하기 위한 것.
+마이크·스피커 없이 중앙 에이전트(Orchestrator)의 질문 → 대답 흐름을 테스트하기 위한 것.
 가짜 송신기(fake_sender)에 포함되어 함께 돌며, 따로 실행할 수도 있다.
 
     python -m publisher.fake_voice --mqtt localhost --room room1 --reply 응

@@ -81,7 +81,7 @@ def test_family_rejects_bad_names(tmp_path, members):
 
 
 def test_boot_id_is_fixed_per_program_and_per_fake_node():
-    """boot_id: 한 번 켜진 동안은 같고, 가짜 송신기는 방마다 따로 (2026-11-19, 이효창 요청)."""
+    """boot_id: 한 번 켜진 동안은 같고, 가짜 송신기는 방마다 따로 (2026-11-19, World Model 요청)."""
     from uuid import uuid4
 
     from fusion.events import EventBuilder, RoomSnapshot
@@ -101,7 +101,7 @@ def test_boot_id_is_fixed_per_program_and_per_fake_node():
 
 
 def test_speak_command_accepts_old_version_from_central():
-    """중앙(송정빈)이 아직 0.1로 보내도 Node는 받는다."""
+    """중앙(Orchestrator)이 0.1로 보내도 Node는 받는다."""
     from schema.models import SpeakCommand
 
     assert SpeakCommand.model_validate({"schema_version": "0.1", "text": "주무실 건가요?", "expect_reply": True})
