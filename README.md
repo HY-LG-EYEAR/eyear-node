@@ -8,7 +8,7 @@ The Node runs in each room. It turns camera, microphone, and two mmWave radars i
 
 **Raw video and audio never leave the Node.** Only labels such as `MEMBER_D · LYING · RESTING` and recognized text are sent. When a sensor is missing or unsure, the Node sends `UNKNOWN` or a lower confidence instead of guessing.
 
-**Status:** used in the final demo. A physical Node in Room 1 publishes to the MQTT broker on AWS EC2, and the World Model, Orchestrator, and appliance simulator react to it end to end. Message schema **0.2**.
+**Status:** a physical Node in Room 1 publishes to the MQTT broker on AWS EC2, and the World Model, Orchestrator, and appliance simulator react to it end to end. Message schema **0.2**.
 
 ## What it does
 
